@@ -30,15 +30,17 @@ def solving_equation(equ, cast):
         while 0 in check_sol:
             step += 1 
             for equl in equ:
-                if check_sol[equl[0]]:
-                    result_v[equl[1]] = equl[2] - equl[0]
-                    check_sol[len(cast) + equl[1]] = 1
-                    step = 0
+                if not (check_sol[equl[0]] and check_sol[len(cast) + equl[1]]):
+                                  
+                    if check_sol[equl[0]]:
+                        result_v[equl[1]] = equl[2] - result_u[equl[0]]
+                        check_sol[len(cast) + equl[1]] = 1
+                        step = 0
 
-                elif check_sol[len(cast) + equl[1]]:
-                    result_u[equl[0]] = equl[2] - equl[1]
-                    check_sol[equl[0]] = 1
-                    step = 0
+                    elif check_sol[len(cast) + equl[1]]:
+                        result_u[equl[0]] = equl[2] - result_v[equl[1]]
+                        check_sol[equl[0]] = 1
+                        step = 0
 
             if step > 3:
                 break
