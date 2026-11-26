@@ -10,9 +10,6 @@ def equation(mat, cast):
 
 # решение системы уравнений
 def solving_equation(equ, cast):
-    result_u = []
-    result_v = []
-
     # подставляем нулевые значения на все места пока не найдём решение
     for k in range(len(cast) + len(cast[0])):
         result_u = [0] * len(cast)
@@ -27,6 +24,8 @@ def solving_equation(equ, cast):
         check_sol[k] = 1
 
         step = 0
+
+        # решение уравнений
         while 0 in check_sol:
             step += 1 
             for equl in equ:
@@ -50,11 +49,23 @@ def solving_equation(equ, cast):
 
     return 0
 
-def delta_cast():
-    return 1
+def delta_cast(sol_equ):
+    result = [[0 for _ in range(len(sol_equ[1]))] for _ in range(len(sol_equ[0]))]
 
-def delta():
-    return 1
+    for i in range(len(sol_equ[0])):
+        for j in range(len(sol_equ[1])):
+            result[i][j] = sol_equ[0][i] + sol_equ[1][j]
+
+    return result
+
+def delta(del_cast, cast):
+    result = [[0 for _ in range(len(del_cast[0]))] for _ in range(len(del_cast))]
+
+    for i in range(len(del_cast)):
+        for j in range(len(del_cast[0])):
+            result[i][j] = cast[i][j] - del_cast[i][j]
+
+    return result
 
 def new_cast():
     return 1
@@ -71,4 +82,6 @@ if __name__ == '__main__':
            [5, 2, 0, 11]]
 
     equ = equation(mat, cast)
-    print(solving_equation(equ, cast))
+    sol_equ = solving_equation(equ, cast)
+    del_cast = delta_cast(sol_equ)
+    print(delta(del_cast, cast))
